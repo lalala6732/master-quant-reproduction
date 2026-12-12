@@ -15,7 +15,7 @@ import pickle
 import numpy as np
 import pandas as pd
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
 # 三段行情（测试集覆盖范围内）

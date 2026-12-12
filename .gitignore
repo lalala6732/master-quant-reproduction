@@ -31,6 +31,15 @@ __pycache__/
 code/generate_word.py
 code/make_omml.py
 code/update_ppt.py
+code/generate_ppt.py
+code/revise_ppt_logic.py
+code/add_table_captions.py
+code/add_data_processing_disclosure.py
+code/fix_caption_spacing.py
+code/fix_structure_and_equations.py
+
+# --- 官方仓库的说明文档 PDF：仅保留 LICENSE 与 README 用于署名 ---
+code/MASTER-master/*.pdf
 
 # --- 操作系统生成的文件 ---
 Thumbs.db

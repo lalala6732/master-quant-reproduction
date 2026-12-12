@@ -49,8 +49,8 @@ from qlib.contrib.data.loader import Alpha158DL
 from qlib.data import D
 
 # ---------------- 全局常量 ----------------
-QLIB_DIR = r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
-ROOT = r"d:\量化投资课程\期末项目"
+QLIB_DIR = os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT_DIR = os.path.join(ROOT, "data", "ext")
 LOG_FILE = os.path.join(EXT_DIR, "build_ext.log")
 

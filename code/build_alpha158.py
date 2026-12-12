@@ -25,7 +25,7 @@ from qlib.data import D
 from qlib.contrib.data.loader import Alpha158DL
 
 # ---------- 路径与常量 ----------
-QLIB_DIR = r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
+QLIB_DIR = os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
 OUT_DIR = r"d:\量化投资课程\期末项目\data\alpha158"
 LOG_FILE = r"d:\量化投资课程\期末项目\data\alpha158_build.log"
 ALL_YEARS = list(range(2008, 2023))   # 2008~2022 共 15 年

@@ -23,7 +23,7 @@ import sys
 
 import pandas as pd
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code", "MASTER-master"))
 DATA = os.path.join(ROOT, "data")
 
@@ -71,7 +71,7 @@ def evaluate(rep, name):
 
 
 def main():
-    qlib.init(provider_uri=r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
+    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
               region=REG_CN, kernels=1)
     sig = pd.read_pickle(os.path.join(DATA, "pred_master.pkl"))
     codes = sorted(set(sig.index.get_level_values("instrument")))

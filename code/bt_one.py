@@ -11,6 +11,7 @@ bt_one.py —— 单组回测 worker（每次一个独立进程）
     python bt_one.py --pred <pkl> --topk 30 --ndrop 30 --cost 1 \
                      --limit 0.095 --bench SH000300 --name "..." --out part.pkl
 """
+import os
 import argparse
 import pickle
 
@@ -40,7 +41,7 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    qlib.init(provider_uri=r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
+    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
               region=REG_CN, kernels=1)
     sig = pd.read_pickle(a.pred)
     codes = sorted(set(sig.index.get_level_values("instrument")))

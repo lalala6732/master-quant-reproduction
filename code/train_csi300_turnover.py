@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code", "MASTER-master"))
 sys.path.insert(0, os.path.join(ROOT, "code"))
 

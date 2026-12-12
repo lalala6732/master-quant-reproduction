@@ -26,7 +26,7 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 130
 plt.rcParams["savefig.bbox"] = "tight"
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 FIG = os.path.join(ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)

@@ -18,6 +18,7 @@ bt_one_ext.py —— 新版回测 worker：可指定起止日期 + 新成本档�
         --cost 3 --limit 0.095 --bench SH000300 --start 2023-01-03 \
         --end 2026-09-16 --name "..." --out part.pkl
 """
+import os
 import argparse
 import pickle
 
@@ -53,7 +54,7 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    qlib.init(provider_uri=r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
+    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
               region=REG_CN, kernels=1)
     sig = pd.read_pickle(a.pred)
     # 只回测预测里出现过的股票，避免 Exchange 去扫全市场（会慢 10 分钟）

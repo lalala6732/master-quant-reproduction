@@ -24,7 +24,7 @@ import sys
 
 import pandas as pd
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(ROOT, "data", "ext")
 PARTS = os.path.join(ROOT, ".tmp", "bt_ext_parts")
 PY = sys.executable

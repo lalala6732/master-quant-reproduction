@@ -16,7 +16,7 @@ import sys
 
 import pandas as pd
 
-ROOT = r"d:\量化投资课程\期末项目"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "code", "MASTER-master"))
 OUT = os.path.join(ROOT, "data", "csi800")
 
@@ -64,7 +64,7 @@ def evaluate(rep, name):
 
 
 def main():
-    qlib.init(provider_uri=r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
+    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
               region=REG_CN, kernels=1)
 
     # ep9 已是 valid IC 最优轮（0.0643），两者同一模型，只跑一套
