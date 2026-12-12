@@ -1,0 +1,38 @@
+# ============================================================
+# .gitignore —— 告诉 Git 哪些文件不要跟踪
+# 规则写法：每行一个模式；结尾加 / 表示只匹配文件夹
+# ============================================================
+
+# --- 数据与模型权重：体积过大（data 12.4 GB / model 30.6 MB）---
+# GitHub 单文件硬上限 100 MB，仓库超过 1 GB 会被警告甚至拒绝
+# 这些内容可由代码重新生成，按课程要求改为网盘分享
+# 例外：data/ext/ 下的 .csv 是论文所有数字的来源，体积很小，必须进仓库
+data/*
+!data/ext/
+data/ext/*
+!data/ext/*.csv
+model/
+
+# --- 官方源码压缩包：解压后的 master/ 目录已在 code/ 下 ---
+code/master.zip
+
+# --- 临时产物与缓存 ---
+.tmp/
+.screenshots/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- 课程原始材料与参考文献原文：非本项目产出 ---
+研究复现-量化投资/
+参考文献原文/
+
+# --- 论文与 PPT 排版辅助脚本：不属于实验复现链路，不随仓库提交 ---
+code/generate_word.py
+code/make_omml.py
+code/update_ppt.py
+
+# --- 操作系统生成的文件 ---
+Thumbs.db
+desktop.ini
+.DS_Store
