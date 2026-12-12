@@ -1,0 +1,18 @@
+# 运行环境：Python 3.12（Windows / Linux 均可），全程 CPU 可跑，无需 GPU
+# 安装：pip install -r requirements.txt
+
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+matplotlib==3.11.2
+scikit-learn==1.4.2
+tqdm==4.70.1
+pyqlib==0.9.7
+
+# CPU 版 torch（本项目全部实验在 CPU 上完成）
+# 如需 GPU 版，请按 https://pytorch.org 官方指引安装对应 CUDA 版本
+torch==2.15.0
+
+# 论文/PPT 排版脚本用到的库（排版脚本未随仓库提交，一般无需安装）
+# python-docx==1.2.0
+# python-pptx==1.0.2

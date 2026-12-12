@@ -1,0 +1,6 @@
+# 统一换行符：仓库内部一律存 LF，检出到 Windows 时自动转 CRLF
+# 这样跨平台协作时不会因为换行符差异出现"整个文件都被修改"的假 diff
+* text=auto
+
+# notebook 是 JSON，强制按文本处理，避免被当成二进制
+*.ipynb text
