@@ -6,12 +6,21 @@
 # --- 数据与模型权重：体积过大（data 12.4 GB / model 30.6 MB）---
 # GitHub 单文件硬上限 100 MB，仓库超过 1 GB 会被警告甚至拒绝
 # 这些内容可由代码重新生成，按课程要求改为网盘分享
-# 例外：data/ext/ 下的 .csv 是论文所有数字的来源，体积很小，必须进仓库
+# 例外：所有 .csv 是论文全部数字与插图的来源，体积很小，必须进仓库
 data/*
 !data/ext/
 data/ext/*
 !data/ext/*.csv
+!data/csi800/
+data/csi800/*
+!data/csi800/*.csv
+!data/*.csv
+# 项目根的 model/ 是自训权重，走网盘不进仓库
 model/
+# 官方 model/ 目录：仅放行 performance.xlsx（04 notebook 读取的作者对比数据），权重 pkl 仍排除
+!code/MASTER-master/model/
+code/MASTER-master/model/*
+!code/MASTER-master/model/*.xlsx
 
 # --- 官方源码压缩包：解压后的 master/ 目录已在 code/ 下 ---
 code/master.zip
