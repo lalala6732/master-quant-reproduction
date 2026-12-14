@@ -6,7 +6,7 @@ build_alpha158.py —— 全量 Alpha158 因子计算（2008–2022，按年分�
     全量约 11 小时，notebook 内核一旦重启就前功尽弃；
     脚本按年存盘 + 跳过已有年份，中途断了重开能接着跑（断点续跑）。
 
-用法（命令行窗口，或双击「启动Alpha158.bat」）：
+用法（在项目根目录执行）：
     只跑 2008 年验证：  python code\build_alpha158.py --years 2008
     跑全部剩余年份：    python code\build_alpha158.py
 
@@ -25,7 +25,22 @@ from qlib.data import D
 from qlib.contrib.data.loader import Alpha158DL
 
 # ---------- 路径与常量 ----------
-QLIB_DIR = os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
+def _default_qlib_dir():
+    """解析 qlib 行情目录，优先级：环境变量 QLIB_DIR > 项目内 data/qlib_bin > 本机原有路径。
+
+    data/qlib_bin 是网盘数据包解压后的标准位置，因此他人克隆仓库后无需配置环境变量。
+    """
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for candidate in (
+        os.path.join(root, "data", "qlib_bin"),                         # 网盘包解压后的位置
+        r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",   # 原作者本机位置
+    ):
+        if os.path.isdir(candidate):
+            return candidate
+    return os.path.join(root, "data", "qlib_bin")                       # 都不存在时给出标准位置
+
+
+QLIB_DIR = os.environ.get("QLIB_DIR") or _default_qlib_dir()
 OUT_DIR = r"d:\量化投资课程\期末项目\data\alpha158"
 LOG_FILE = r"d:\量化投资课程\期末项目\data\alpha158_build.log"
 ALL_YEARS = list(range(2008, 2023))   # 2008~2022 共 15 年

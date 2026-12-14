@@ -24,13 +24,16 @@
 │  ├─ eval_ext.py               # 分年度 IC、尾部诊断、十分层
 │  ├─ bt_one_ext.py             # 单组回测 worker
 │  └─ bt_ext_all.py             # 回测调度器
-├─ data/                        # 中间产物（pkl/权重不进仓库，见第 4 节）
+├─ data/                        # 数据目录（体积大的内容走网盘，见第 4 节）
+│  ├─ qlib_bin/                 # qlib 原始行情（由网盘包解压到此，代码默认读这里）
+│  ├─ alpha158/                 # Alpha158 特征（网盘）
+│  ├─ master/ 、csi800/ 、ext/   # 各实验的面板数据与权重（网盘）
 │  ├─ *.csv                     # ★ 论文 5.1–5.5 数字来源（已随仓库提交）
 │  ├─ csi800/*.csv              # ★ 论文 5.6 数字来源（已随仓库提交）
 │  └─ ext/*.csv                 # ★ 论文 5.7–5.10 数字来源（已随仓库提交）
 ├─ figures/                     # 论文插图（PNG）
 ├─ 01_数据与特征.ipynb … 06_补充回测.ipynb   # 复现过程记录
-├─ 论文正文.md / .docx / .pdf   # 论文源稿与成品
+├─ 论文正文.docx / .pdf         # 论文成品
 ├─ 实验记录_CSI800.md           # 实验数字出处，逐项可核验
 ├─ requirements.txt             # 依赖清单
 └─ README.md
@@ -80,41 +83,61 @@ python code/eval_ext.py --help
 
 ## 4 数据准备
 
-### 4.1 需要两份数据
+### 4.1 三类输入
 
 | 数据 | 用途 | 获取方式 |
 |---|---|---|
-| Qlib 二进制行情 `qlib_bin` | Alpha158 特征、回测价格、指数基准 | 课程提供 / Qlib 官方 `qlib dump` 生成 |
-| 项目中间数据（`data/*.pkl`） | 训练用的面板数据 | **网盘下载**（见 4.2） |
+| Qlib 二进制行情 `qlib_bin` | Alpha158 特征、回测价格、指数基准 | **网盘下载**（见 4.2） |
+| 项目中间数据（`data/**/*.pkl`） | 训练用的面板数据与模型权重 | **网盘下载**（见 4.2） |
+| 论文结果表（`data/**/*.csv`） | 论文全部数字与插图 | 已随仓库提交，无需下载 |
 
 ### 4.2 网盘数据
 
-> **待补充**：网盘链接与提取码。下载后解压到项目根目录，保持下表的目录结构不变。
-> 链接：`<在此填入网盘链接与提取码>`
+> **待补充**：网盘链接与提取码。
+> **下载后全部解压到项目根目录**，各包内部已带 `data/` 前缀，会自动落到正确位置，不需要手工移动。
 
-| 网盘包内容 | 体积 | 解压到 | 说明 |
+| 网盘包 | 内容 | 解压后位置 | 压缩后体积 |
 |---|---|---|---|
-| 中间数据 | ≈ 9.5 GB | `data/ext/`、`data/csi800/` | 由代码从 qlib 行情构建，可直接用于训练 |
-| 模型权重 | ≈ 153 MB | `data/ext/ckpt_*/` | 5 个模型 × 10 轮，拿到后可跳过训练直接预测 |
-| 结果表 | 已随仓库提交 | `data/**/*.csv` | 论文全部数字与插图的来源，无需下载 |
+| `data_qlib_bin.zip` | qlib 原始行情（61,570 个文件） | `data/qlib_bin/` | ≈ 0.5 GB |
+| `data_alpha158.zip` | CSI300 Alpha158 特征（2008–2026，19 个年份） | `data/alpha158/` | ≈ 0.6 GB |
+| `data_master.zip` | 主实验的 DailyWindowDataset 与训练历史 | `data/master/` | ≈ 0.8 GB |
+| `data_csi800.zip` | CSI800 全套中间数据与权重 | `data/csi800/` | ≈ 3.0 GB |
+| `data_ext.zip` | 2023–2026 扩展实验数据 + 5 组重训权重 | `data/ext/` | ≈ 2.5 GB |
+| `data_root_files.zip` | `data/` 根目录的标签与预测中间文件 | `data/` | ≈ 0.2 GB |
 
-拿到权重后可直接复现论文 5.7–5.10 的回测数字，不需重训（重训 5 个模型约 8–10 小时）。
+**按需下载，不必全下**：
 
-若不想下载中间数据，也可以从 qlib 行情完整重建（见第 5 节步骤 B），耗时约 1–3 小时。
+| 目标 | 需要下载 |
+|---|---|
+| 只验证代码能跑通 | `data_qlib_bin.zip` |
+| 复现论文 5.1–5.5（CSI300 主结果） | `qlib_bin` + `alpha158` + `master` + `root_files` |
+| 复现论文 5.6（CSI800） | 再加 `data_csi800.zip` |
+| 复现论文 5.7–5.10（最新数据实验） | 再加 `data_ext.zip` |
+| 跳过训练、直接用权重回测 | 上述 + `data_ext.zip` 内的 `ckpt_*/` |
 
-### 4.3 指定 Qlib 数据目录
+拿到 `ckpt_*/` 后可直接复现 5.7–5.10 的回测数字，不需重训（重训 5 个模型约 8–10 小时）。
 
-qlib 行情目录在项目之外，无法自动推导，因此改为读环境变量：
+若只下 `qlib_bin`，也可以从行情完整重建全部中间数据（见第 5 节步骤 B），耗时约 1–3 小时。
+
+### 4.3 Qlib 数据目录如何定位
+
+**正常情况下不需要任何配置**。代码内置三级查找，依次尝试：
+
+1. 环境变量 `QLIB_DIR`（若设置则优先）
+2. 项目内 `data/qlib_bin/`（网盘包解压后的标准位置）
+3. 原作者本机路径（仅在本机有效，他人环境会自动跳过）
+
+因此把 `data_qlib_bin.zip` 解压到项目根目录后，直接运行即可。
+
+若行情数据放在项目之外，再设置环境变量：
 
 ```powershell
 # 临时生效（当前窗口）
-$env:QLIB_DIR = "D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
+$env:QLIB_DIR = "E:\your_path\qlib_bin"
 
 # 永久生效（可选）
-[Environment]::SetEnvironmentVariable("QLIB_DIR", "D:\...\qlib_bin", "User")
+[Environment]::SetEnvironmentVariable("QLIB_DIR", "E:\your_path\qlib_bin", "User")
 ```
-
-未设置时会回落到脚本内的默认路径，因此在本机可直接运行。
 
 ### 4.4 数据披露
 
@@ -247,7 +270,7 @@ python code/bt_ext_all.py --stage retrain_csi300
 1. **Qlib 连续回测会崩溃**：同一进程多次调用 `backtest()` 会触发 `0xC0000005`，必须用 `bt_one*.py` + `bt_*_all.py` 的"每组独立子进程"模式。
 2. **单 seed**：全部实验 seed=0，为方向性证据，未做多 seed 显著性检验。
 3. **不可交易样本**：回测用 Qlib 涨跌停约束近似，训练阶段未加入可交易 mask，属于已知局限。
-4. **notebook 中的路径**：`01`–`06` 保留当时运行的环境路径，作为过程记录；流水线脚本已全部改为自动识别根目录。
+4. **路径解析**：`01`–`06` notebook 与流水线脚本均按「环境变量 → 项目内 `data/qlib_bin` → 原作者路径」的顺序自动查找行情目录，解压网盘包后无需任何配置。
 
 ---
 
@@ -272,7 +295,7 @@ python code/bt_ext_all.py --stage retrain_csi300
 
 | 现象 | 原因与处理 |
 |---|---|
-| `FileNotFoundError: qlib_bin` | 未设置 `QLIB_DIR`，且默认路径不存在。按 4.3 设置环境变量 |
+| `FileNotFoundError: qlib_bin` | 行情目录未找到。确认 `data_qlib_bin.zip` 已解压出 `data/qlib_bin/`，或用 4.3 设置 `QLIB_DIR` |
 | `ModuleNotFoundError: qlib` | 未安装 `pyqlib`，执行 `pip install -r requirements.txt` |
 | 回测进程异常退出 `0xC0000005` | 在单进程里循环回测，改用调度脚本 |
 | 训练极慢（单 epoch 超过 1 小时） | 电脑进入睡眠/降频，检查电源计划与散热 |

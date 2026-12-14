@@ -31,6 +31,21 @@ from qlib.contrib.evaluate import risk_analysis  # noqa: E402
 from qlib.contrib.strategy import TopkDropoutStrategy  # noqa: F401,E402
 
 # 0=零成本；1=A股旧费率；2=美股；3=A股新费率（印花税减半后）；4=新费率+冲击压力测试
+def _default_qlib_dir():
+    """解析 qlib 行情目录，优先级：环境变量 QLIB_DIR > 项目内 data/qlib_bin > 本机原有路径。
+
+    data/qlib_bin 是网盘数据包解压后的标准位置，因此他人克隆仓库后无需配置环境变量。
+    """
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for candidate in (
+        os.path.join(root, "data", "qlib_bin"),                         # 网盘包解压后的位置
+        r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",   # 原作者本机位置
+    ):
+        if os.path.isdir(candidate):
+            return candidate
+    return os.path.join(root, "data", "qlib_bin")                       # 都不存在时给出标准位置
+
+
 COST_TABLE = {
     0: (0.0, 0.0, 0),
     1: (0.0015, 0.0025, 5),
@@ -54,7 +69,7 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",
+    qlib.init(provider_uri=os.environ.get("QLIB_DIR") or _default_qlib_dir(),
               region=REG_CN, kernels=1)
     sig = pd.read_pickle(a.pred)
     # 只回测预测里出现过的股票，避免 Exchange 去扫全市场（会慢 10 分钟）

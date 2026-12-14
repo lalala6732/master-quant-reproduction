@@ -49,7 +49,22 @@ from qlib.contrib.data.loader import Alpha158DL
 from qlib.data import D
 
 # ---------------- 全局常量 ----------------
-QLIB_DIR = os.environ.get("QLIB_DIR") or r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin"
+def _default_qlib_dir():
+    """解析 qlib 行情目录，优先级：环境变量 QLIB_DIR > 项目内 data/qlib_bin > 本机原有路径。
+
+    data/qlib_bin 是网盘数据包解压后的标准位置，因此他人克隆仓库后无需配置环境变量。
+    """
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for candidate in (
+        os.path.join(root, "data", "qlib_bin"),                         # 网盘包解压后的位置
+        r"D:\量化投资课程\Chapter_2_case\Chapter_2_case\qlib_bin",   # 原作者本机位置
+    ):
+        if os.path.isdir(candidate):
+            return candidate
+    return os.path.join(root, "data", "qlib_bin")                       # 都不存在时给出标准位置
+
+
+QLIB_DIR = os.environ.get("QLIB_DIR") or _default_qlib_dir()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT_DIR = os.path.join(ROOT, "data", "ext")
 LOG_FILE = os.path.join(EXT_DIR, "build_ext.log")
