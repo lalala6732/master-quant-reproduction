@@ -54,3 +54,13 @@ code/MASTER-master/*.pdf
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# --- Office 临时锁文件（打开文档时自动生成，关闭即消失）---
+~$*
+
+# --- 英文版 PPT 及其配图：交付以中文版为准，暂不纳入仓库 ---
+figures_en/
+汇报PPT_英文版-刘佳琪.pptx
+
+# --- 导出产物：可用 git archive 随时从提交重新生成，不进仓库 ---
+*.zip
