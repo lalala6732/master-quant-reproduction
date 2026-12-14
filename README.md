@@ -1,4 +1,4 @@
-# MASTER 复现与改进：A 股收益预测（量化金融与深度学习 · 期末项目）
+# MASTER 复现与改进：A 股收益预测（人工智能驱动的量化投资 · 期末项目）
 
 复现 MASTER（Market-Guided Stock Transformer, AAAI-2024）在 A 股 CSI300 / CSI800 上的收益预测，
 并在其基础上做三项损失函数改进与严格消融，最后用 Qlib 完成"预测指标 → 扣费组合指标"的完整验证。
