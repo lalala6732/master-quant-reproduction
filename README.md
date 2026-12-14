@@ -103,7 +103,7 @@ python code/eval_ext.py --help
 | `data_master.zip` | 主实验的 DailyWindowDataset 与训练历史 | `data/master/` | ≈ 0.8 GB |
 | `data_csi800.zip` | CSI800 全套中间数据与权重 | `data/csi800/` | ≈ 3.0 GB |
 | `data_ext.zip` | 2023–2026 扩展实验数据 + 5 组重训权重 | `data/ext/` | ≈ 2.5 GB |
-| `data_root_files.zip` | `data/` 根目录的标签与预测中间文件 | `data/` | ≈ 0.2 GB |
+| `data_root_files.zip` | `data/` 根目录散落文件的合集：CSI300 特征面板 `panel_222.pkl`（931 MB，占该包 95%）、5 日收益标签 `label_5d.pkl`、各实验的预测值 `pred_*.pkl`、市场状态特征 `market_63*.pkl`、回测报告，以及论文结果 csv | `data/` | ≈ 0.5 GB |
 
 **按需下载，不必全下**：
 
