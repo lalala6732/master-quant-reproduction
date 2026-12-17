@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-friction_sensitivity.py —— 中美制度摩擦敏感性实验（评分标准 70-80 档第 4 条）
+friction_sensitivity.py —— 中美市场制度摩擦敏感性实验
 
 要回答的问题
     「中美市场制度差异对模型有效性的影响有多大？」

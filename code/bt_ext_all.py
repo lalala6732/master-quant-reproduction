@@ -30,7 +30,7 @@ PARTS = os.path.join(ROOT, ".tmp", "bt_ext_parts")
 PY = sys.executable
 WORKER = os.path.join(ROOT, "code", "bt_one_ext.py")
 
-# 每个阶段：回测区间 + 基准 + 作业列表
+# 每个阶段：回测区间 + 基准 + 任务列表
 STAGES = {
     # 旧模型（2020 年前权重）外推到 2023-2026：检验模型是否衰减
     "frozen_csi300": {
