@@ -27,12 +27,15 @@ plt.rcParams["figure.dpi"] = 130
 plt.rcParams["savefig.bbox"] = "tight"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 结果表可能在两个位置：提交包内叫「data（论文结果文件）」，本机运行时叫 data
+
+# RAW：网盘包解压后的原始数据目录（pkl、权重、回测报告），固定为 data/
+RAW = os.path.join(ROOT, "data")
+# DATA：论文结果表目录。提交包内叫「data（论文结果文件）」，本机运行时就是 data/
 _RESULT_CANDIDATES = [
     os.path.join(ROOT, "data（论文结果文件）"),
-    os.path.join(ROOT, "data"),
+    RAW,
 ]
-DATA = next((d for d in _RESULT_CANDIDATES if os.path.isdir(d)), _RESULT_CANDIDATES[1])
+DATA = next((d for d in _RESULT_CANDIDATES if os.path.isdir(d)), RAW)
 FIG = os.path.join(ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
@@ -49,7 +52,7 @@ def save(fig, name):
 # ---------- fig1：CSI300 换手惩罚训练收敛 ----------
 def fig1():
     # 来源：data/master/ckpt_turnover/csi300_turnover_history.pkl
-    h = pickle.load(open(os.path.join(DATA, "master", "ckpt_turnover", "csi300_turnover_history.pkl"), "rb"))
+    h = pickle.load(open(os.path.join(RAW, "master", "ckpt_turnover", "csi300_turnover_history.pkl"), "rb"))
     ep = [r["epoch"] for r in h]
     pen = [r["turnover_pen"] for r in h]
     vic = [r["valid_IC"] for r in h]
@@ -72,7 +75,7 @@ def fig1():
 # ---------- fig2：CSI800 训练收敛 ----------
 def fig2():
     # 来源：data/csi800/per_epoch_test_ic.pkl（valid_IC / test_IC 逐 epoch）
-    df = pickle.load(open(os.path.join(DATA, "csi800", "per_epoch_test_ic.pkl"), "rb"))
+    df = pickle.load(open(os.path.join(RAW, "csi800", "per_epoch_test_ic.pkl"), "rb"))
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot(df.index, df["valid_IC"], "o-", color=C_IC, label="valid IC")
     ax.plot(df.index, df["test_IC"], "s--", color=C_BASE, label="test IC")
@@ -87,8 +90,8 @@ def fig2():
 # ---------- fig3：CSI300 净值曲线（三档损失，扣成本）+ 基准 ----------
 def fig3():
     # 来源：backtest_reports.pkl（自训ep9 / IC改进）+ backtest_reports_turnover.pkl（换手惩罚）
-    rep_a = pickle.load(open(os.path.join(DATA, "backtest_reports.pkl"), "rb"))
-    rep_t = pickle.load(open(os.path.join(DATA, "backtest_reports_turnover.pkl"), "rb"))
+    rep_a = pickle.load(open(os.path.join(RAW, "backtest_reports.pkl"), "rb"))
+    rep_t = pickle.load(open(os.path.join(RAW, "backtest_reports_turnover.pkl"), "rb"))
     series = {
         "MSE 自训 ep9": (rep_a["自训ep9|论文口径top30|默认成本"], C_BASE),
         "IC 损失": (rep_a["IC改进|论文口径top30|默认成本"], C_IC),
@@ -197,7 +200,7 @@ def fig6():
 def fig7():
     # IC 来源：tail_quality.csv（自训ep9 / IC改进）、metrics_turnover.pkl（换手惩罚）
     # 净年化来源：backtest_summary.csv、backtest_turnover.csv（均 top30 默认成本）
-    mt = pickle.load(open(os.path.join(DATA, "metrics_turnover.pkl"), "rb"))["ep9"]
+    mt = pickle.load(open(os.path.join(RAW, "metrics_turnover.pkl"), "rb"))["ep9"]
     models = ["MSE 自训", "IC 损失", "IC+换手惩罚"]
     ic = [0.0573, 0.0656, float(mt["IC"])]
     net = [-0.0465, -0.1200, 0.1041]  # 均自 backtest_summary/turnover，top30 默认成本

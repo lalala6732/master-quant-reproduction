@@ -49,10 +49,10 @@
 |---|---|---|
 | 5.1–5.5 复现、两项改进、摩擦归因 | `01`–`04` notebook | `data/backtest_*.csv`、`data/metrics_ic.pkl` |
 | 5.6 CSI800 泛化 | `05`、`06` notebook + `train_csi800.py`、`bt_all.py` | `data/csi800/*.csv` |
-| 5.7 严格消融 | `train_ext.py --ablate gate` | `data/ext/eval_retrain_csi300.csv`、`bt_retrain_csi300.csv` |
+| 5.7 严格消融 | `train_ext.py --ablate gate` | `data/ext/eval_retrain_csi300.csv`、`data/ext/bt_retrain_csi300.csv` |
 | 5.8 尾部排序损失 | `train_ext.py --loss ic_tail` | 同上 |
-| 5.9 冻结权重外推 2023–2026 | `predict_ext.py`、`eval_ext.py`、`bt_ext_all.py --stage frozen_csi300` | `data/ext/eval_frozen_csi300.csv`、`bt_frozen_csi300.csv` |
-| 5.10 全样本重训 | `build_ext.py --mode retrain` 起全链路 | `data/ext/eval_retrain_csi300.csv`、`bt_retrain_csi300.csv` |
+| 5.9 冻结权重外推 2023–2026 | `predict_ext.py`、`eval_ext.py`、`bt_ext_all.py --stage frozen_csi300` | `data/ext/eval_frozen_csi300.csv`、`data/ext/bt_frozen_csi300.csv` |
+| 5.10 全样本重训 | `build_ext.py --mode retrain` 起全链路 | `data/ext/eval_retrain_csi300.csv`、`data/ext/bt_retrain_csi300.csv` |
 
 ---
 
@@ -231,6 +231,8 @@ python code/bt_ext_all.py --stage retrain_csi300
 | `bt_ext_all.py` | 分阶段调度回测，预测文件缺失时自动跳过 |
 | `bt_one.py` / `bt_all.py` | 早期回测脚本（CSI800 与摩擦实验），保留用于复现 5.6 |
 | `make_figures.py` | 由 pkl/csv 生成论文插图 |
+
+> 提交包仅包含复现实验所需的源码。论文与 PPT 的排版脚本属于写作辅助工具，依赖论文 Markdown 等中间文件，未纳入提交流程。
 
 ---
 
