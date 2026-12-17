@@ -286,7 +286,7 @@ python code/bt_ext_all.py --stage retrain_csi300
 ## 9 第三方代码与许可
 
 `code/MASTER-master/` 为 MASTER 论文作者的开源实现，**MIT License**，Copyright (c) 2025 Data Management Technology and AI。
-本项目**未修改**该目录内任何文件，仅在其基础上新增以下文件：
+该目录的代码与权重文件**未作改动**，仅剔除了与复现无关的宣传材料（poster、slides、补充材料）。本项目在其基础上新增以下文件：
 
 - `master_ic.py`：IC 相关性损失（继承官方模型，仅替换损失函数）
 - `master_rank.py`：尾部 listwise 排序损失（新增）
