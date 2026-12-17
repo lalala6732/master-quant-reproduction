@@ -40,9 +40,11 @@ def _default_qlib_dir():
     return os.path.join(root, "data", "qlib_bin")                       # 都不存在时给出标准位置
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 QLIB_DIR = os.environ.get("QLIB_DIR") or _default_qlib_dir()
-OUT_DIR = r"d:\量化投资课程\期末项目\data\alpha158"
-LOG_FILE = r"d:\量化投资课程\期末项目\data\alpha158_build.log"
+OUT_DIR = os.path.join(ROOT, "data", "alpha158")
+LOG_FILE = os.path.join(ROOT, "data", "alpha158_build.log")
 ALL_YEARS = list(range(2008, 2023))   # 2008~2022 共 15 年
 
 

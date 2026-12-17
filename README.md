@@ -1,5 +1,7 @@
 # MASTER 复现与改进：A 股收益预测（人工智能驱动的量化投资 · 期末项目）
 
+**作者**：刘佳琪　　**课程项目 15**
+
 复现 MASTER（Market-Guided Stock Transformer, AAAI-2024）在 A 股 CSI300 / CSI800 上的收益预测，
 并在其基础上做三项损失函数改进与严格消融，最后用 Qlib 完成"预测指标 → 扣费组合指标"的完整验证。
 本项目额外把模型外推到 2023-01 至 2026-09 的最新行情，检验原结论在新数据上是否仍然成立。
@@ -15,6 +17,7 @@
 ```
 期末项目/
 ├─ code/                        # 全部实验脚本（见第 6 节）
+│  ├─ notebooks/                # 复现过程记录 01–06（按序号执行）
 │  ├─ MASTER-master/            # 官方开源实现（MIT 许可，未改动，见第 9 节）
 │  ├─ master_ic.py              # 改进一：IC 相关性损失
 │  ├─ master_rank.py            # 改进三：尾部排序损失
@@ -32,12 +35,13 @@
 │  ├─ csi800/*.csv              # ★ 论文 5.6 数字来源（已随仓库提交）
 │  └─ ext/*.csv                 # ★ 论文 5.7–5.10 数字来源（已随仓库提交）
 ├─ figures/                     # 论文插图（PNG）
-├─ 01_数据与特征.ipynb … 06_补充回测.ipynb   # 复现过程记录
 ├─ 论文正文.docx / .pdf         # 论文成品
 ├─ 实验记录_CSI800.md           # 实验数字出处，逐项可核验
 ├─ requirements.txt             # 依赖清单
-└─ README.md
+└─ README.md / README.pdf
 ```
+
+> **提交版压缩包的结构差异**：提交包中本目录名为 `data（论文结果文件）/`，只含论文全部数字来源的 csv；训练与回测所需的大文件（行情、特征、权重）请按第 4 节从网盘获取，解压后仍落到 `data/`。
 
 **文件与论文的对应关系**
 
@@ -159,7 +163,7 @@ $env:QLIB_DIR = "E:\your_path\qlib_bin"
 按编号顺序运行 notebook，得到 CSI300 复现结果与 CSI800 泛化结果：
 
 ```powershell
-jupyter notebook
+jupyter notebook code/notebooks
 # 依次执行 01 → 02 → 03 → 04（CSI300），05 → 06（CSI800）
 ```
 

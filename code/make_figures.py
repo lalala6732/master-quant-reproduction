@@ -27,7 +27,12 @@ plt.rcParams["figure.dpi"] = 130
 plt.rcParams["savefig.bbox"] = "tight"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+# 结果表可能在两个位置：提交包内叫「data（论文结果文件）」，本机运行时叫 data
+_RESULT_CANDIDATES = [
+    os.path.join(ROOT, "data（论文结果文件）"),
+    os.path.join(ROOT, "data"),
+]
+DATA = next((d for d in _RESULT_CANDIDATES if os.path.isdir(d)), _RESULT_CANDIDATES[1])
 FIG = os.path.join(ROOT, "figures")
 os.makedirs(FIG, exist_ok=True)
 
